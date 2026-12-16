@@ -1,0 +1,5 @@
+booking/Table.class
+booking/BookingRejectedException.class
+booking/BookingRequest.class
+booking/TableAllocator.class
+booking/Booking.class

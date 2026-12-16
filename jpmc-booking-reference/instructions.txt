@@ -1,0 +1,45 @@
+You work for a restaurant booking platform. Build the part that assigns tables to bookings, so that no table is double-booked and every party fits its table.
+
+Each request has three fields, shown below:
+
+<bookingId>,<partySize>,<slot>
+
+Input fields:
+- bookingId: Unique identifier for the booking (for example, "booking-001")
+- partySize: Number of guests
+- slot: Start time of a one-hour slot, on the hour, in HH:mm format (for example, "19:00" covers 19:00 to 20:00)
+
+All bookings are for the same evening.
+Process requests in the order shown, which represents their arrival order.
+Requested dining slots can appear in any order.
+Check each request against all accepted bookings for that table.
+
+Example input:
+
+booking-001,4,19:00
+booking-002,2,19:00
+booking-003,6,19:00
+booking-004,4,20:00
+booking-005,4,19:00
+
+Example table setup:
+
+table 1, capacity 4
+table 2, capacity 2
+table 3, capacity 8
+
+Implement an in-memory booking system with these rules:
+
+1. Assign a table whose capacity fits the party size.
+2. The table must also be free: it has no other booking in the same slot.
+3. Reject the booking if the slot is not on the hour or no fitting table is free.
+4. Let callers see a table's bookings and whether a table is free for a slot.
+
+Expected behavior for example input:
+- booking-001 (party 4, 19:00) is assigned to Table 1 (capacity 4).
+- booking-002 (party 2, 19:00) is assigned to Table 2 (capacity 2).
+- booking-003 (party 6, 19:00) is assigned to Table 3 (capacity 8).
+- booking-004 (party 4, 20:00) is assigned to Table 1, which is free in the 20:00 slot.
+- booking-005 (party 4, 19:00) is rejected because Tables 1 and 3 are already booked for that slot.
+
+Work through the rules in order. After each rule, the code should compile and be covered by passing tests.
